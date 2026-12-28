@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import express from "express";
 import { db } from "./db/config.js";
 import { mainRouter } from "./src/api/routes.js";
@@ -39,12 +40,31 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date() });
 });
 
-app.use("/api", mainRouter);
+app.use("/api", (req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+}, mainRouter);
 
 // Profile pictures are public. Nothing else under uploads/ is served: RAG PDFs
 // are private and only reachable through the authenticated API.
 app.use(AVATAR_PUBLIC_PATH, avatarStatic());
+// Serve the React frontend in production
+if (process.env.NODE_ENV === "production") {
+  const frontendDist = fileURLToPath(
+    new URL("../frontend/dist/", import.meta.url),
+  );
 
+  const frontendIndex = fileURLToPath(
+    new URL("../frontend/dist/index.html", import.meta.url),
+  );
+
+  app.use(express.static(frontendDist));
+
+  app.get(/^(?!\/(?:api|uploads|assets|health)(?:\/|$)).*/i, (req, res, next) => {
+    if (!req.accepts("html")) return next();
+    res.sendFile(frontendIndex);
+  });
+}
 app.use(errorHandler);
 
 // Start server
@@ -56,7 +76,7 @@ const startServer = async () => {
     console.log("Database connection established successfully.");
     connection.release();
 
-    app.listen(port, (err) => {
+    app.listen(port, "0.0.0.0", (err) => {
       if (err) {
         console.error("Failed to start the server:", err.message);
         process.exit(1);

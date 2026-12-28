@@ -2,7 +2,9 @@
 // avatar address and role label. Kept here so the three places agree and
 // can be tested without rendering.
 
-const DEFAULT_API_BASE_URL = "http://localhost:3777";
+const DEFAULT_API_BASE_URL = import.meta.env?.PROD
+  ? window.location.origin
+  : "http://localhost:3777";
 
 /**
  * Uploaded avatars are stored as server paths ("/uploads/avatars/…"), which

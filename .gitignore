@@ -30,3 +30,7 @@ desktop.ini
 # Temporary files
 *.tmp
 *.temp
+# Deployment archives and uploaded documents
+backend/*.zip
+frontend/*.zip
+backend/uploads/

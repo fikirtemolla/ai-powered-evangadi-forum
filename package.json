@@ -1,0 +1,27 @@
+{
+  "name": "evangadi-forum-portfolio",
+  "version": "1.0.0",
+  "description": "A question-and-answer forum for software learners, with AI assistance. Learners ask\r questions, answer each other, search past discussions by keyword or by meaning, and ask\r questions about their own PDF documents. Moderators and administrators keep the content safe.",
+  "main": "backend/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend && npm ci --prefix frontend --include=dev && npm run build --prefix frontend",
+    "start": "npm --prefix backend start",
+    "postinstall": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdisawaritu/ai-powered-evangadi-forum.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/abdisawaritu/ai-powered-evangadi-forum/issues"
+  },
+  "homepage": "https://github.com/abdisawaritu/ai-powered-evangadi-forum#readme",
+  "private": true
+}
